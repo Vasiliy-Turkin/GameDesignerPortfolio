@@ -37,8 +37,14 @@ if (!document.querySelector("#selected-work")) {
 
 const isHomepage = Boolean(document.querySelector("#selected-work"));
 const sections = isHomepage
-  ? [...document.querySelectorAll("#home, #selected-work, #how-i-think, #contact")]
+  ? [...document.querySelectorAll("#home, #selected-work, #how-i-think")]
   : [];
+
+if (isHomepage) {
+  navLinks.forEach((link) => {
+    link.classList.toggle("is-active", link.getAttribute("href") === "index.html");
+  });
+}
 
 if (isHomepage && "IntersectionObserver" in window) {
   const observer = new IntersectionObserver(
