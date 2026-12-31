@@ -29,9 +29,18 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-const sections = [...document.querySelectorAll("#home, #selected-work, #how-i-think, #about, #contact")];
+if (!document.querySelector("#selected-work")) {
+  window.addEventListener("pageshow", () => {
+    window.scrollTo(0, 0);
+  });
+}
 
-if ("IntersectionObserver" in window) {
+const isHomepage = Boolean(document.querySelector("#selected-work"));
+const sections = isHomepage
+  ? [...document.querySelectorAll("#home, #selected-work, #how-i-think, #contact")]
+  : [];
+
+if (isHomepage && "IntersectionObserver" in window) {
   const observer = new IntersectionObserver(
     (entries) => {
       const visible = entries

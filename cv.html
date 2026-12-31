@@ -1,0 +1,906 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Vasiliy Turkin — Game Designer CV and contact information">
+  <title>CV &amp; Contact — Vasiliy Turkin</title>
+  <script>
+    if ("scrollRestoration" in history) {
+      history.scrollRestoration = "manual";
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .cv-main {
+      padding: 64px var(--page-padding) 72px;
+    }
+
+    .cv-introduction {
+      max-width: 680px;
+      padding-bottom: 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .cv-introduction h1 {
+      font-size: clamp(48px, 5.2vw, 64px);
+      line-height: 1.15;
+      letter-spacing: -0.034em;
+    }
+
+    .cv-introduction p:last-child {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 20px;
+      line-height: 1.65;
+    }
+
+    .cv-section {
+      margin-top: 72px;
+    }
+
+    .cv-section:first-of-type {
+      margin-top: 0;
+    }
+
+    .cv-section-heading {
+      margin-bottom: 24px;
+      font-size: 36px;
+      line-height: 1.15;
+      font-weight: 500;
+      letter-spacing: -0.025em;
+    }
+
+    .cv-card,
+    .cv-project,
+    .cv-contact-card {
+      padding: 40px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .cv-card + .cv-card,
+    .cv-project + .cv-project,
+    .cv-card + .cv-project {
+      margin-top: 24px;
+    }
+
+    .cv-card h3,
+    .cv-project h3,
+    .cv-contact-card h3 {
+      margin: 0;
+    }
+
+    .cv-profile-name {
+      margin-bottom: 8px;
+      font-size: 36px;
+      line-height: 1.15;
+      font-weight: 500;
+      letter-spacing: -0.025em;
+    }
+
+    .cv-profile-role {
+      margin: 0 0 4px;
+      color: var(--green);
+      font-size: 17px;
+    }
+
+    .cv-profile-disciplines {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .cv-divider {
+      height: 1px;
+      margin: 32px 0;
+      background: var(--line);
+    }
+
+    .cv-label,
+    .cv-meta-label {
+      margin: 0 0 8px;
+      color: var(--green);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      line-height: 1.5;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .cv-summary {
+      display: grid;
+      gap: 12px;
+    }
+
+    .cv-summary p,
+    .cv-card p,
+    .cv-project p,
+    .cv-contact-card p {
+      color: var(--muted);
+    }
+
+    .cv-summary p,
+    .cv-card p,
+    .cv-project p,
+    .cv-contact-card p,
+    .cv-card li,
+    .cv-project li {
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .cv-details {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px 32px;
+    }
+
+    .cv-details p {
+      margin-bottom: 0;
+    }
+
+    .cv-actions {
+      margin-top: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .cv-entry-header,
+    .cv-project-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .cv-entry-title,
+    .cv-project-title {
+      margin: 0 0 8px;
+      color: var(--ink);
+      font-size: 24px;
+      line-height: 1.15;
+      font-weight: 500;
+      letter-spacing: -0.025em;
+    }
+
+    .cv-entry-role {
+      margin: 0 0 4px;
+      color: var(--green);
+      font-size: 17px;
+    }
+
+    .cv-entry-type,
+    .cv-entry-dates,
+    .cv-project-meta,
+    .cv-project-role,
+    .cv-project-dates {
+      margin: 0;
+      color: var(--muted);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 10px;
+      line-height: 1.5;
+    }
+
+    .cv-entry-dates {
+      text-align: right;
+    }
+
+    .cv-entry-description {
+      margin: 20px 0 0;
+    }
+
+    .cv-card ul,
+    .cv-project ul {
+      margin: 12px 0 0;
+      padding-left: 22px;
+    }
+
+    .cv-card li,
+    .cv-project li {
+      margin: 0 0 8px;
+      color: var(--muted);
+    }
+
+    .cv-card li:last-child,
+    .cv-project li:last-child {
+      margin-bottom: 0;
+    }
+
+    .cv-entry-tools {
+      margin-top: 20px;
+    }
+
+    .cv-project {
+      display: grid;
+      grid-template-columns: 360px minmax(0, 1fr);
+      gap: 24px;
+    }
+
+    .cv-project-image {
+      width: 360px;
+      height: 220px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #111;
+    }
+
+    .cv-project-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cv-project-copy {
+      min-width: 0;
+    }
+
+    .cv-project-title {
+      font-size: 32px;
+    }
+
+    .cv-project-meta {
+      display: grid;
+      gap: 4px;
+      margin-top: 16px;
+      color: var(--green);
+    }
+
+    .cv-project-block {
+      margin-top: 20px;
+    }
+
+    .cv-project-block p {
+      margin: 0;
+    }
+
+    .cv-project-block ul {
+      margin-top: 8px;
+    }
+
+    .cv-project-link {
+      margin-top: 20px;
+    }
+
+    .cv-skills-grid,
+    .cv-info-grid {
+      width: 100%;
+    }
+
+    .cv-skill-field {
+      margin-top: 20px;
+    }
+
+    .cv-skill-field p {
+      margin: 0;
+    }
+
+    .cv-skill-field p:first-child {
+      margin-bottom: 8px;
+      color: var(--green);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      line-height: 1.5;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .cv-contact-card {
+      display: grid;
+      gap: 20px;
+    }
+
+    .cv-contact-card > p {
+      margin: 0;
+    }
+
+    .cv-contact-address {
+      color: var(--green);
+      font-size: 28px;
+      line-height: 1.35;
+      letter-spacing: -0.025em;
+    }
+
+    .cv-contact-address a,
+    .cv-contact-card .text-link {
+      color: var(--green);
+    }
+
+    @media (max-width: 1100px) {
+      .cv-project {
+        grid-template-columns: 300px minmax(0, 1fr);
+      }
+
+      .cv-project-image {
+        width: 300px;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .cv-main {
+        padding-top: 48px;
+      }
+
+      .cv-entry-header,
+      .cv-project-header {
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .cv-entry-dates {
+        text-align: left;
+      }
+
+      .cv-project {
+        grid-template-columns: 1fr;
+      }
+
+      .cv-project-image {
+        width: 100%;
+        height: clamp(240px, 52vw, 420px);
+      }
+
+      .cv-details {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .cv-main {
+        padding-top: 32px;
+        padding-bottom: 48px;
+      }
+
+      .cv-introduction {
+        padding-bottom: 48px;
+      }
+
+      .cv-introduction h1 {
+        font-size: 48px;
+      }
+
+      .cv-introduction p:last-child {
+        font-size: 18px;
+      }
+
+      .cv-section {
+        margin-top: 56px;
+      }
+
+      .cv-section-heading {
+        font-size: 34px;
+      }
+
+      .cv-card,
+      .cv-project,
+      .cv-contact-card {
+        padding: 28px 24px;
+      }
+
+      .cv-profile-name {
+        font-size: 32px;
+      }
+
+      .cv-actions {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .cv-project-image {
+        height: 240px;
+      }
+
+      .cv-project-title {
+        font-size: 28px;
+      }
+
+      .cv-contact-address {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="home">
+    <a class="identity" href="index.html#home" aria-label="Vasiliy Turkin, home">
+      <span class="monogram">VT</span>
+      <span class="identity-copy">
+        <strong>Vasiliy Turkin</strong>
+        <span>Game Designer</span>
+      </span>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+      <span></span><span></span>
+      <span class="sr-only">Toggle navigation</span>
+    </button>
+
+    <nav class="primary-navigation" id="primary-navigation" aria-label="Primary navigation">
+      <a class="nav-link" href="index.html#home">Home</a>
+      <a class="nav-link" href="index.html#selected-work">Selected Work</a>
+      <a class="nav-link" href="index.html#how-i-think">Research &amp; Writing</a>
+      <a class="nav-link" href="index.html#about">About</a>
+      <a class="nav-link is-active" href="cv.html">CV &amp; Contact</a>
+    </nav>
+  </header>
+
+  <main class="cv-main">
+    <section class="cv-introduction" aria-labelledby="cv-title">
+      <p class="eyebrow">CV &amp; Contact / Full professional profile</p>
+      <h1 id="cv-title">Let&apos;s build something worth playing.</h1>
+      <p>I&apos;m looking for my next opportunity as a Game Designer, where I can contribute to gameplay and systems design, develop engaging player experiences, and collaborate with a multidisciplinary team.</p>
+    </section>
+
+    <section class="cv-section" aria-labelledby="profile-title">
+      <h2 class="cv-section-heading" id="profile-title">Profile</h2>
+      <article class="cv-card">
+        <p class="cv-profile-name">Vasiliy Turkin</p>
+        <p class="cv-profile-role">Game Designer</p>
+        <p class="cv-profile-disciplines">Systems Design / Combat Design / Technical Design</p>
+
+        <div class="cv-divider"></div>
+
+        <div class="cv-summary">
+          <p class="cv-label">Professional summary</p>
+          <p>Game Designer with experience in gameplay and systems design, combat mechanics, progression, and technical implementation. Combines a systems-oriented approach with hands-on prototyping and development in Unreal Engine.</p>
+          <p>Experienced in designing interconnected gameplay features, documenting mechanics, collaborating with multidisciplinary teams, and translating design concepts into playable experiences.</p>
+          <p>Approaches design through player experience: defining the intended outcome, developing mechanics and systems around it, then refining the result through prototyping, feedback, and iteration.</p>
+          <p>Interested in gameplay design, systems design, combat design, and technical design opportunities.</p>
+        </div>
+
+        <div class="cv-divider"></div>
+
+        <div class="cv-details">
+          <div>
+            <p class="cv-label">Location</p>
+            <p>Remote · Internationally mobile</p>
+          </div>
+          <div>
+            <p class="cv-label">Availability</p>
+            <p>Open to remote opportunities and international collaboration. Available for discussions about hybrid or on-site arrangements depending on the opportunity.</p>
+          </div>
+          <div>
+            <p class="cv-label">Email</p>
+            <p><a href="mailto:vasiliy.turkin.0@gmail.com">vasiliy.turkin.0@gmail.com</a></p>
+          </div>
+          <div>
+            <p class="cv-label">LinkedIn</p>
+            <p><a href="https://www.linkedin.com/in/vasiliy-turkin/" target="_blank" rel="noopener noreferrer">linkedin.com/in/vasiliy-turkin/</a></p>
+          </div>
+        </div>
+
+        <div class="cv-actions">
+          <a class="button button-primary" href="#contact">Contact ↗</a>
+          <a class="button button-secondary" href="mailto:vasiliy.turkin.0@gmail.com">Send email ↗</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="cv-section" aria-labelledby="experience-title">
+      <h2 class="cv-section-heading" id="experience-title">Professional Experience</h2>
+
+      <article class="cv-card">
+        <div class="cv-entry-header">
+          <div>
+            <h3 class="cv-entry-title">Next Genium</h3>
+            <p class="cv-entry-role">Lead Game Designer / Project Manager</p>
+            <p class="cv-entry-type">Full-time</p>
+          </div>
+          <div class="cv-entry-dates">
+            <p>September 2024 – Present</p>
+            <p>Remote, Worldwide</p>
+          </div>
+        </div>
+        <p class="cv-entry-description">Lead game design and coordinate multidisciplinary development, combining hands-on systems design with feature ownership, production planning and team leadership.</p>
+        <p class="cv-label">Responsibilities / achievements</p>
+        <ul>
+          <li>Created and drove 1,500+ Jira tasks through development, coordinating workflows across 13 departments.</li>
+          <li>Designed and documented 80+ features and systems, translating gameplay concepts into implementation-ready specifications.</li>
+          <li>Developed and maintained 30+ balance tables, supporting gameplay tuning, progression and interconnected system balancing.</li>
+          <li>Worked on large-scale gameplay content, including 100+ weapons, 50+ abilities, 60+ enemies and 6 bosses.</li>
+          <li>Designed and coordinated 40+ quest arcs, contributing to quest structure, progression and player experience.</li>
+          <li>Onboarded 15+ team members and mentored 6 people who progressed from internships into studio positions.</li>
+        </ul>
+        <div class="cv-entry-tools">
+          <p class="cv-label">Relevant tools</p>
+          <p>Unreal Engine 5 · Jira · Game Design Documentation · Gameplay Systems Design</p>
+        </div>
+      </article>
+
+      <article class="cv-card">
+        <div class="cv-entry-header">
+          <div>
+            <h3 class="cv-entry-title">Shattered</h3>
+            <p class="cv-entry-role">Solo Developer &amp; Game Designer</p>
+            <p class="cv-entry-type">Independent Game Project</p>
+          </div>
+          <div class="cv-entry-dates">
+            <p>January 2023 – October 2024</p>
+            <p>Moscow, Russia</p>
+          </div>
+        </div>
+        <p class="cv-entry-description">Independently developed a metroidvania, taking responsibility for its design and implementation from initial concept through release and post-release iteration.</p>
+        <p class="cv-label">Responsibilities / achievements</p>
+        <ul>
+          <li>Designed and implemented core gameplay mechanics, player abilities, and combat systems.</li>
+          <li>Created seven interconnected locations, focusing on level structure, exploration, and progression.</li>
+          <li>Developed gameplay systems, enemy AI, and balancing, produced sound effects and visual effects.</li>
+          <li>Presented the graduation project at an exhibition in Zaryadye Park, Moscow, in 2024.</li>
+        </ul>
+        <div class="cv-entry-tools">
+          <p class="cv-label">Relevant tools</p>
+          <p>Unreal Engine · Gameplay Programming · Level Design · AI · Blueprints</p>
+        </div>
+      </article>
+
+      <article class="cv-card">
+        <div class="cv-entry-header">
+          <div>
+            <h3 class="cv-entry-title">Freelance</h3>
+            <p class="cv-entry-role">Game Designer</p>
+            <p class="cv-entry-type">Freelance</p>
+          </div>
+          <div class="cv-entry-dates">
+            <p>September 2022 – June 2024</p>
+            <p>Moscow, Russia</p>
+          </div>
+        </div>
+        <p class="cv-entry-description">Worked on game design tasks focused on gameplay systems architecture, feature development, and technical documentation.</p>
+        <p class="cv-label">Responsibilities / achievements</p>
+        <ul>
+          <li>Designed and documented interconnected gameplay systems.</li>
+          <li>Created feature specifications and technical design documentation.</li>
+          <li>Translated design concepts into structured implementation requirements.</li>
+          <li>Collaborated with developers to support implementation and iteration.</li>
+        </ul>
+        <div class="cv-entry-tools">
+          <p class="cv-label">Relevant tools</p>
+          <p>Game Design Documentation · Systems Design · Gameplay Architecture · Unity</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="cv-section" aria-labelledby="projects-title">
+      <h2 class="cv-section-heading" id="projects-title">Selected Projects</h2>
+
+      <article class="cv-project">
+        <div class="cv-project-image">
+          <img src="assets/aldmerium-2.png" alt="Aldmerium 2 game scene">
+        </div>
+        <div class="cv-project-copy">
+          <h3 class="cv-project-title">Aldmerium 2</h3>
+          <div class="cv-project-meta">
+            <span>Genre: Third-Person Action RPG · Fantasy</span>
+            <span>Platform: PC (Steam)</span>
+            <span>Duration: September 2024 - Ongoing</span>
+            <span>Team size: 20+</span>
+            <span>Personal role: Lead Game Designer &amp; Project Manager</span>
+          </div>
+          <div class="cv-project-block">
+            <p class="cv-label">Project overview</p>
+            <p>A third-person fantasy action RPG combining melee combat, elemental magic, enemy encounters, equipment progression, resource management, and army command. Developed by Next Genium.</p>
+          </div>
+          <div class="cv-project-block">
+            <p class="cv-label">Key contributions</p>
+            <ul>
+              <li>Owned game design across the project, including gameplay systems, mechanics, documentation, and balancing.</li>
+              <li>Designed and maintained interconnected systems for combat, magic, enemies, equipment, and progression.</li>
+              <li>Evaluated gameplay implementations and iterated on features based on testing and design requirements.</li>
+              <li>Managed project workflows and coordinated development across multiple departments.</li>
+            </ul>
+          </div>
+          <div class="cv-project-block">
+            <p class="cv-label">Design challenges</p>
+            <p>Maintaining consistency across interconnected gameplay systems while coordinating contributions from multiple departments.</p>
+          </div>
+          <p class="cv-project-link"><a class="text-link" href="https://store.steampowered.com/app/3726520/Aldmerium_2/" target="_blank" rel="noopener noreferrer">Project URL ↗</a></p>
+        </div>
+      </article>
+
+      <article class="cv-project">
+        <div class="cv-project-image">
+          <img src="assets/honkshot.png" alt="HonkShot! game scene">
+        </div>
+        <div class="cv-project-copy">
+          <h3 class="cv-project-title">HonkShot!</h3>
+          <div class="cv-project-meta">
+            <span>Genre: Roguelike · Pinball · Action</span>
+            <span>Platform: PC</span>
+            <span>Duration: September 2025 - June 2026</span>
+            <span>Team size: 4</span>
+            <span>Personal role: Game Designer · Systems Design · Level Design</span>
+          </div>
+          <div class="cv-project-block">
+            <p class="cv-label">Project overview</p>
+            <p>HonkShot! is an explosive pinball roguelike combining arcade-style gameplay with procedural encounters, character progression, and item-based builds.</p>
+          </div>
+          <div class="cv-project-block">
+            <p class="cv-label">Key contributions</p>
+            <ul>
+              <li>Designed and documented interconnected gameplay systems, defining their mechanics, rules, and interactions.</li>
+              <li>Contributed to a modular enemy and encounter system supporting 40+ enemy variants.</li>
+              <li>Developed procedural room-generation rules and progression supporting 90+ room layouts.</li>
+              <li>Contributed to itemization, upgrades, and build synergies, creating 600+ potential character builds.</li>
+            </ul>
+          </div>
+          <div class="cv-project-block">
+            <p class="cv-label">Design challenges</p>
+            <p>Creating variety and replayability while maintaining coherent gameplay progression and coherent balance.</p>
+          </div>
+          <p class="cv-project-link"><a class="text-link" href="https://relisqu.itch.io/honkshot" target="_blank" rel="noopener noreferrer">Project URL ↗</a></p>
+        </div>
+      </article>
+
+      <article class="cv-project">
+        <div class="cv-project-image">
+          <img src="assets/shattered.png" alt="Shattered game scene">
+        </div>
+        <div class="cv-project-copy">
+          <h3 class="cv-project-title">Shattered</h3>
+          <div class="cv-project-meta">
+            <span>Genre: Action · Adventure · Metroidvania</span>
+            <span>Platform: PC</span>
+            <span>Duration: January 2023 – October 2024</span>
+            <span>Team size: 1 · Solo Development</span>
+            <span>Personal role: Lead Game Designer · Solo Developer</span>
+          </div>
+          <div class="cv-project-block">
+            <p class="cv-label">Project overview</p>
+            <p>Shattered is a fast-paced metroidvania focused on exploration, combat, and movement. The game features seven interconnected locations, multiple weapons, and a range of gameplay mechanics designed to support player progression and discovery.</p>
+          </div>
+          <div class="cv-project-block">
+            <p class="cv-label">Key contributions</p>
+            <ul>
+              <li>Designed and implemented 10 player abilities, shaping the game&apos;s combat, movement, and exploration mechanics.</li>
+              <li>Developed 4 weapons, each contributing to combat variety and player choice.</li>
+              <li>Designed and implemented 8 enemy types and 2 bosses, creating varied combat encounters and challenges.</li>
+              <li>Designed and built 2 complete locations, focusing on level structure, exploration, navigation, and environmental challenges.</li>
+              <li>Managed ongoing development and post-release support, publishing 14 devlogs and patches with updates, fixes, and improvements.</li>
+              <li>Handled the project end-to-end, covering gameplay programming, level design, AI, balancing, sound effects, and visual effects.</li>
+            </ul>
+          </div>
+          <div class="cv-project-block">
+            <p class="cv-label">Design challenges</p>
+            <p>Creating interconnected levels that support exploration while maintaining engaging combat and movement. Balancing different gameplay mechanics and ensuring that the camera, controls, and player feedback support a responsive experience.</p>
+          </div>
+          <p class="cv-project-link"><a class="text-link" href="https://eldermist.itch.io/shattered" target="_blank" rel="noopener noreferrer">Project URL ↗</a></p>
+        </div>
+      </article>
+
+      <article class="cv-project">
+        <div class="cv-project-image">
+          <img src="assets/bizarretv.png" alt="BizarreTV game scene">
+        </div>
+        <div class="cv-project-copy">
+          <h3 class="cv-project-title">BizarreTV</h3>
+          <div class="cv-project-meta">
+            <span>Genre: Party Game · Minigames · Arcade</span>
+            <span>Platform: PC</span>
+            <span>Duration: September 2024 - May 2025</span>
+            <span>Team size: 25+ students</span>
+            <span>Personal role: Game Design · Design Coordination · Project Manager</span>
+          </div>
+          <div class="cv-project-block">
+            <p class="cv-label">Project overview</p>
+            <p>A collaborative game development project bringing together more than 25 students, each contributing individual minigames. The central design challenge was to create a cohesive overall experience from multiple independent concepts.</p>
+          </div>
+          <div class="cv-project-block">
+            <p class="cv-label">Key contributions</p>
+            <ul>
+              <li>Reviewed and evaluated 25 minigame concepts, assessing their gameplay potential, originality, and fit within the overall project.</li>
+              <li>Selected 10 concepts from a pool of 25 and guided their refinement for the final compilation.</li>
+              <li>Provided actionable design feedback to improve gameplay mechanics, clarity, and player experience.</li>
+              <li>Supported contributors through iterative design reviews, helping align individual minigames with a shared creative direction.</li>
+              <li>Contributed to unifying independently developed minigames into a cohesive overall experience.</li>
+            </ul>
+          </div>
+          <div class="cv-project-block">
+            <p class="cv-label">Design challenges</p>
+            <p>Maintaining the creative identity of individual minigames while establishing consistency across the overall experience. Balancing different design approaches and helping contributors work toward a shared vision.</p>
+          </div>
+          <p class="cv-project-link"><a class="text-link" href="https://eldermist.itch.io/bizarretv" target="_blank" rel="noopener noreferrer">Project URL ↗</a></p>
+        </div>
+      </article>
+    </section>
+
+    <section class="cv-section" aria-labelledby="education-title">
+      <h2 class="cv-section-heading" id="education-title">Education</h2>
+
+      <article class="cv-card">
+        <div class="cv-entry-header">
+          <div>
+            <h3 class="cv-entry-title">HSE ART AND DESIGN SCHOOL</h3>
+            <p class="cv-entry-role">Master&apos;s Degree</p>
+            <p class="cv-entry-type">Systems Game Design</p>
+          </div>
+          <div class="cv-entry-dates">
+            <p>Sep 2024 – Jul 2026</p>
+            <p>Moscow, Russia</p>
+          </div>
+        </div>
+        <div class="cv-entry-tools">
+          <p class="cv-label">Dissertation</p>
+          <p>Game Design for the game HonkShot!</p>
+        </div>
+      </article>
+
+      <article class="cv-card">
+        <div class="cv-entry-header">
+          <div>
+            <h3 class="cv-entry-title">Moscow Polytechnic University</h3>
+            <p class="cv-entry-role">Bachelor&apos;s Degree</p>
+            <p class="cv-entry-type">Information Systems and Technologies</p>
+          </div>
+          <div class="cv-entry-dates">
+            <p>Sep 2020 – Jul 2024</p>
+            <p>Moscow, Russia</p>
+          </div>
+        </div>
+        <div class="cv-entry-tools">
+          <p class="cv-label">Dissertation</p>
+          <p>Development of a gaming application in the metroidvania genre for personal computers</p>
+          <p class="cv-label">Article</p>
+          <p>The phenomenon of game and play, its definition and influence on modern person</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="cv-section" aria-labelledby="skills-title">
+      <h2 class="cv-section-heading" id="skills-title">Skills &amp; Expertise</h2>
+      <div class="cv-skills-grid">
+        <article class="cv-card">
+          <p class="cv-label">Game Design</p>
+          <div class="cv-skill-field">
+            <p>Systems design</p>
+            <p>Gameplay architecture, interconnected mechanics, progression, modular systems.</p>
+          </div>
+          <div class="cv-skill-field">
+            <p>Mechanics design</p>
+            <p>Core loops, player abilities, combat, interactions.</p>
+          </div>
+          <div class="cv-skill-field">
+            <p>Level design</p>
+            <p>Level structure, navigation, exploration, pacing.</p>
+          </div>
+          <div class="cv-skill-field">
+            <p>Balancing</p>
+            <p>Difficulty progression, tuning, feedback-driven iteration.</p>
+          </div>
+          <div class="cv-skill-field">
+            <p>Player experience</p>
+            <p>Game feel, engagement, accessibility, experience-driven design.</p>
+          </div>
+        </article>
+
+        <article class="cv-card">
+          <p class="cv-label">Technical</p>
+          <div class="cv-skill-field">
+            <p>Game engines</p>
+            <p>Unreal Engine 5, Unity, Blueprint visual scripting, and engine-based gameplay implementation.</p>
+          </div>
+          <div class="cv-skill-field">
+            <p>Unreal Engine frameworks</p>
+            <p>Gameplay Ability System, MVVM, Animation Blueprints, StateTree, CombatGraph, and gameplay-system plugins.</p>
+          </div>
+          <div class="cv-skill-field">
+            <p>Programming languages</p>
+            <p>C#, gameplay logic, scripting, and technical problem-solving.</p>
+          </div>
+          <div class="cv-skill-field">
+            <p>Prototyping tools</p>
+            <p>Rapid gameplay prototyping, mechanic validation, Blueprint implementation, debugging, and iteration.</p>
+          </div>
+        </article>
+
+        <article class="cv-card">
+          <p class="cv-label">Production</p>
+          <div class="cv-skill-field">
+            <p>Documentation</p>
+            <p>Game Design Documents, technical design documentation, system specifications, and system architecture.</p>
+          </div>
+          <div class="cv-skill-field">
+            <p>Pipelines</p>
+            <p>Gameplay feature integration, Unreal Engine workflows, cross-disciplinary development, plugin integration, and production iteration.</p>
+          </div>
+          <div class="cv-skill-field">
+            <p>Project management</p>
+            <p>Jira, task coordination, production planning, workflow management, and milestone tracking.</p>
+          </div>
+          <div class="cv-skill-field">
+            <p>Design reviews</p>
+            <p>Feature evaluation, design iteration, feedback delivery, and quality assessment.</p>
+          </div>
+        </article>
+
+        <article class="cv-card">
+          <p class="cv-label">Leadership</p>
+          <div class="cv-skill-field">
+            <p>Mentoring</p>
+            <p>Team member onboarding, knowledge sharing, specialist development, and candidate evaluation.</p>
+          </div>
+          <div class="cv-skill-field">
+            <p>Coordination</p>
+            <p>Multidisciplinary team coordination, task prioritization, cross-functional collaboration, and production alignment.</p>
+          </div>
+          <div class="cv-skill-field">
+            <p>Communication</p>
+            <p>Design presentations, technical discussions, feedback delivery, documentation, and stakeholder communication.</p>
+          </div>
+          <div class="cv-skill-field">
+            <p>Design direction</p>
+            <p>Feature ownership, design vision, problem-solving, and alignment of creative and technical goals.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="cv-section" aria-labelledby="additional-title">
+      <h2 class="cv-section-heading" id="additional-title">Additional Information</h2>
+      <div class="cv-info-grid">
+        <article class="cv-card">
+          <p class="cv-label">Languages</p>
+          <p>English — C1 · Advanced</p>
+          <p>French — C1 · Advanced</p>
+          <p>Russian — Native</p>
+        </article>
+
+        <article class="cv-card">
+          <p class="cv-label">Publications &amp; research</p>
+          <p>A collection of academic studies and essays exploring game philosophy, visual language, animation, interactive media, and game culture.</p>
+          <p class="cv-label">Featured research</p>
+          <ul>
+            <li>The Phenomenon of Game and Play: Definition and Influence on Modern People</li>
+            <li>The Influence of H. R. Giger on Game Visual Language and Atmosphere</li>
+            <li>The Human and the Monster: Exploring the Boundaries of Otherness</li>
+          </ul>
+        </article>
+
+        <article class="cv-card">
+          <p class="cv-label">Exhibitions &amp; recognition</p>
+          <p>Selected for Exhibition at Zaryadye Park · Moscow, Russia · 2024</p>
+          <p>My graduation project was selected for presentation at an exhibition of outstanding graduation projects from universities across Russia, held at Zaryadye Park in central Moscow.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="cv-section" id="contact" aria-labelledby="contact-title">
+      <h2 class="cv-section-heading" id="contact-title">Contact</h2>
+      <div class="cv-contact-card">
+        <p>Open to game design opportunities and professional collaborations. For enquiries about studio roles, projects, or potential collaborations, feel free to get in touch.</p>
+        <p class="cv-contact-address"><a href="mailto:vasiliy.turkin.0@gmail.com">vasiliy.turkin.0@gmail.com ↗</a></p>
+        <a class="text-link" href="https://www.linkedin.com/in/vasiliy-turkin/" target="_blank" rel="noopener noreferrer">linkedin.com/in/vasiliy-turkin/ ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-invitation">
+        <p class="eyebrow">Next chapter</p>
+        <h2>Let&apos;s make something worth playing</h2>
+        <a class="text-link" href="mailto:vasiliy.turkin.0@gmail.com">Get in touch ↗</a>
+      </div>
+      <div class="footer-navigation">
+        <nav aria-label="Footer navigation">
+          <a href="index.html#selected-work">Selected Work</a>
+          <a href="index.html#about">About</a>
+          <a href="#contact">CV &amp; Contact</a>
+        </nav>
+        <a href="mailto:vasiliy.turkin.0@gmail.com">vasiliy.turkin.0@gmail.com</a>
+      </div>
+    </div>
+    <div class="divider" aria-hidden="true"></div>
+    <p class="footer-credit">© [2026] Vasiliy Turkin · Game Designer</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
